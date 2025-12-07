@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="margin-top:40px;">
+    <h2 class="fw-bold mb-4">📰 여행 매거진</h2>
+
+    <div class="row">
+        {% for post in posts %}
+        <div class="col-md-4 mb-4">
+            <div class="magazine-card shadow-lg">
+                
+                <!-- 3D ICON -->
+                <div class="icon-box">
+                    {% if post.category == "도시별 모음" %}
+                        <img src="https://cdn-icons-png.flaticon.com/512/770/770621.png" class="icon-3d">
+                    {% elif post.category == "맛집" %}
+                        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" class="icon-3d">
+                    {% elif post.category == "여행 팁" %}
+                        <img src="https://cdn-icons-png.flaticon.com/512/2304/2304226.png" class="icon-3d">
+                    {% else %}
+                        <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" class="icon-3d">
+                    {% endif %}
+                </div>
+
+                <div class="magazine-content">
+                    <h4 class="fw-bold">{{ post.title }}</h4>
+                    <p class="text-muted">카테고리: {{ post.category }}</p>
+                    <button class="btn btn-primary btn-sm mt-2">자세히 보기</button>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+<style>
+/* Magazine Card */
+.magazine-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.magazine-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 15px 25px rgba(0,0,0,0.15);
+}
+
+/* 3D Icon Box */
+.icon-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.icon-3d {
+    width: 80px;
+    height: 80px;
+    filter: drop-shadow(5px 5px 6px rgba(0,0,0,0.25));
+    transition: transform 0.3s ease;
+}
+
+.icon-3d:hover {
+    transform: rotateX(15deg) rotateY(15deg) scale(1.05);
+}
+
+.magazine-content h4 {
+    margin-top: 10px;
+}
+</style>
+
+{% endblock %}

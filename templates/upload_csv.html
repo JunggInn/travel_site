@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="margin-top: 40px;">
+    <h2>CSV로 여행 일정 업로드</h2>
+    <p style="color: gray;">CSV 파일 형식에 맞춰 다량의 여행 일정을 한 번에 업로드할 수 있습니다.</p>
+
+    <form action="{{ url_for('upload_csv') }}" method="POST" enctype="multipart/form-data" style="margin-top: 20px;">
+        <div class="form-group">
+            <label>CSV 파일 선택</label>
+            <input type="file" name="file" class="form-control">
+        </div>
+
+        <button class="btn btn-primary" style="margin-top: 15px;">업로드</button>
+    </form>
+
+    <hr>
+
+    <h4>📌 CSV 형식 예시</h4>
+    <pre style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
+title,category,audience,day1,day2,day3
+도쿄 먹방 여행,food,everyone,"신주쿠 도착;이치란 라멘","츠키지 시장;멘야 이토","아사쿠사;공항 이동"
+    </pre>
+
+</div>
+
+{% endblock %}

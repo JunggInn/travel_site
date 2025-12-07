@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-3">🧳 숙소·항공·투어 예약</h2>
+    <p class="text-muted mb-4">여행 준비에 필요한 예약을 한 곳에서 간편하게 확인하세요!</p>
+
+    <div class="row">
+
+        <!-- 숙소 예약 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-4 h-100 p-3 text-center">
+                <div class="icon-circle bg-primary text-white mx-auto mb-3">
+                    🌙
+                </div>
+                <h5 class="fw-bold">숙소 예약</h5>
+                <p class="text-muted small">호텔·게하·리조트까지 한 번에</p>
+                <a href="https://www.booking.com" target="_blank" class="btn btn-primary mt-auto">바로가기</a>
+            </div>
+        </div>
+
+        <!-- 항공권 예약 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-4 h-100 p-3 text-center">
+                <div class="icon-circle bg-info text-white mx-auto mb-3">
+                    ✈️
+                </div>
+                <h5 class="fw-bold">항공권 예약</h5>
+                <p class="text-muted small">최저가 항공권을 빠르게 검색</p>
+                <a href="https://www.skyscanner.com" target="_blank" class="btn btn-info mt-auto">바로가기</a>
+            </div>
+        </div>
+
+        <!-- 투어 & 액티비티 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-4 h-100 p-3 text-center">
+                <div class="icon-circle bg-warning text-white mx-auto mb-3">
+                    🎡
+                </div>
+                <h5 class="fw-bold">투어 & 액티비티</h5>
+                <p class="text-muted small">가이드 투어·티켓·체험 예약</p>
+                <a href="https://www.klook.com" target="_blank" class="btn btn-warning text-white mt-auto">바로가기</a>
+            </div>
+        </div>
+
+        <!-- 교통패스 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-4 h-100 p-3 text-center">
+                <div class="icon-circle bg-success text-white mx-auto mb-3">
+                    🚉
+                </div>
+                <h5 class="fw-bold">교통패스 / 유심</h5>
+                <p class="text-muted small">JR 패스·유심·와이파이·교통권</p>
+                <a href="https://www.klook.com" target="_blank" class="btn btn-success mt-auto">바로가기</a>
+            </div>
+        </div>
+
+        <!-- 렌터카 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-4 h-100 p-3 text-center">
+                <div class="icon-circle bg-danger text-white mx-auto mb-3">
+                    🚗
+                </div>
+                <h5 class="fw-bold">렌터카 예약</h5>
+                <p class="text-muted small">국내·해외 렌터카 비교/예약</p>
+                <a href="https://www.rentalcars.com" target="_blank" class="btn btn-danger text-white mt-auto">바로가기</a>
+            </div>
+        </div>
+
+        <!-- 여행 보험 -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-4 h-100 p-3 text-center">
+                <div class="icon-circle bg-dark text-white mx-auto mb-3">
+                    🛡️
+                </div>
+                <h5 class="fw-bold">여행자 보험</h5>
+                <p class="text-muted small">여행 중 사고/의료/분실 대비</p>
+                <a href="https://www.directline.com" target="_blank" class="btn btn-dark mt-auto">바로가기</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.card {
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+</style>
+
+{% endblock %}

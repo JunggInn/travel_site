@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="margin-top:40px;">
+    <h2 class="fw-bold mb-3">🗂 여행용 템플릿 모음</h2>
+    <p class="text-muted mb-4">
+        여행 준비를 도와줄 일정표, 체크리스트, 노션 템플릿, 지도 PIN 양식을 한 번에 다운받아 보세요.
+    </p>
+
+    <div class="row">
+        {% for f in files %}
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">{{ f.name }}</h5>
+                    {% if f.desc %}
+                        <p class="card-text text-muted small mb-3">{{ f.desc }}</p>
+                    {% endif %}
+                    <div class="mt-auto">
+                        <a href="{{ f.url }}" class="btn btn-primary">
+                            열기 / 다운로드
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

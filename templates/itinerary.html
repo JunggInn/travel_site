@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ days }}일 여행 일정 추천</h2>
+
+{% if plan %}
+<ul class="list-group mt-3">
+  {% for p in plan %}
+  <li class="list-group-item">{{ p }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>추천 일정이 없습니다.</p>
+{% endif %}
+{% endblock %}

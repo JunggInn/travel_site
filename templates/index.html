@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="fw-bold mb-4">✨ 추천 여행지</h3>
+
+<div class="row">
+  {% for p in places %}
+  <div class="col-md-4">
+    <div class="card mb-4 shadow-sm">
+      <!-- Carousel -->
+      <div id="carousel-{{ loop.index }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+          {% for img in p.images %}
+          <div class="carousel-item {% if loop.first %}active{% endif %}">
+            <img src="{{ url_for('static', filename='images/' + img) }}" 
+                 class="d-block w-100" 
+                 style="height:200px; object-fit:cover;"
+                 alt="{{ p.name }}">
+          </div>
+          {% endfor %}
+        </div>
+        <!-- Previous / Next 버튼 -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carousel-{{ loop.index }}" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carousel-{{ loop.index }}" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+      <div class="card-body">
+        <h5 class="card-title">{{ p.name }}</h5>
+        <p class="card-text text-muted">{{ p.summary }}</p>
+        <a href="{{ url_for('place_detail', place_id=p.id) }}" class="btn btn-outline-primary w-100 mt-2">
+          상세보기
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

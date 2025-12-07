@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">여행지 목록</h2>
+
+<form method="get" class="mb-4">
+  <label class="form-label me-2">여행자 유형:</label>
+  <select name="type" class="form-select d-inline-block w-auto me-2">
+    <option value="">전체</option>
+    {% for c in categories %}
+    <option value="{{ c }}" {% if traveler_type == c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary btn-sm">필터 적용</button>
+</form>
+
+{% set image_map = {
+    "서울": ["seoul1.jpg", "seoul2.jpg", "seoul3.jpg"],
+    "제주": ["jeju1.jpg", "jeju2.jpg"],
+    "부산": ["busan1.jpg", "busan2.jpg"],
+    "강릉": ["gangneung1.jpg", "gangneung2.jpg"],
+    "후쿠오카": ["fukuoka1.jpg", "fukuoka2.jpg"],
+    "도쿄": ["tokyo1.jpg", "tokyo2.jpg"]
+} %}
+
+<div class="row">
+  {% for city, info in data.items() %}
+  <div class="col-md-3">
+    <div class="card mb-4 shadow-sm">
+
+      <!-- 이미지 캐러셀 -->
+      <div id="carousel-{{ loop.index }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+          {% for img in image_map[city] %}
+          <div class="carousel-item {% if loop.first %}active{% endif %}">
+            <img src="{{ url_for('static', filename='images/' + img) }}" 
+                 class="d-block w-100" 
+                 style="height:200px; object-fit:cover;"
+                 alt="{{ city }}">
+          </div>
+          {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carousel-{{ loop.index }}" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carousel-{{ loop.index }}" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+
+      <div class="card-body">
+        <h5 class="card-title">{{ city }}</h5>
+        <p class="card-text">{{ info.places|join(', ') }}</p>
+        
+        <!-- ⭐ 수정된 ‘자세히 보기’ 버튼 -->
+        <a href="{{ url_for('place_detail', place_id=loop.index) }}"
+           class="btn btn-primary btn-sm">
+          자세히 보기
+        </a>
+      </div>
+
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

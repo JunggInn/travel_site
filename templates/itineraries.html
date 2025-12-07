@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="margin-top:40px;">
+    <h2 class="fw-bold mb-3">📅 여행 일정 목록</h2>
+
+    {% if destination %}
+        <h5 class="text-primary mb-3">
+            "{{ destination }}" 여행 일정만 표시 중
+        </h5>
+    {% endif %}
+
+    <div class="row">
+        {% if items %}
+            {% for it in items %}
+            <div class="col-md-4 mb-4">
+                <div class="itinerary-card shadow-lg">
+
+                    <!-- 3D Icon -->
+                    <div class="icon-box">
+                        {% if it.category %}
+                            {% if "food" in it.category.lower() %}
+                                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" class="icon-3d">
+                            {% elif "family" in it.category.lower() %}
+                                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135823.png" class="icon-3d">
+                            {% elif "healing" in it.category.lower() %}
+                                <img src="https://cdn-icons-png.flaticon.com/512/2764/2764434.png" class="icon-3d">
+                            {% elif "shopping" in it.category.lower() %}
+                                <img src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png" class="icon-3d">
+                            {% elif "photo" in it.category.lower() %}
+                                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920266.png" class="icon-3d">
+                            {% elif "activity" in it.category.lower() %}
+                                <img src="https://cdn-icons-png.flaticon.com/512/8676/8676516.png" class="icon-3d">
+                            {% else %}
+                                <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" class="icon-3d">
+                            {% endif %}
+                        {% else %}
+                            <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" class="icon-3d">
+                        {% endif %}
+                    </div>
+
+                    <!-- Content -->
+                    <div class="itinerary-content">
+                        <h4 class="fw-bold">
+                            <a href="{{ url_for('detail', it_id=it.id) }}" class="title-link">
+                                {{ it.title }}
+                            </a>
+                        </h4>
+
+                        <p class="text-muted small mb-2">
+                            카테고리: {{ it.category or '없음' }}<br>
+                            추천 대상: {{ it.audience or '전체' }}<br>
+                            여행지: {{ it.destination or '미정' }}
+                        </p>
+
+                        <a href="{{ url_for('detail', it_id=it.id) }}" class="btn btn-outline-primary btn-sm">
+                            상세보기 →
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">해당 조건의 일정이 없습니다.</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+/* 카드 */
+.itinerary-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.3s ease;
+}
+.itinerary-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 15px 25px rgba(0,0,0,0.15);
+}
+
+/* 3D Icon */
+.icon-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+.icon-3d {
+    width: 82px;
+    height: 82px;
+    filter: drop-shadow(4px 4px 6px rgba(0,0,0,0.25));
+    transition: transform .3s ease;
+}
+.icon-3d:hover {
+    transform: rotateX(18deg) rotateY(18deg) scale(1.07);
+}
+
+/* 제목 스타일 */
+.title-link {
+    text-decoration: none;
+    color: #333;
+}
+.title-link:hover {
+    color: #007bff;
+}
+</style>
+
+{% endblock %}
